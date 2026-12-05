@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a36">
+  <meta name="description" content="Create monthly spending limits and track your budget progress in PocketPal.">
+  <title>Budgets · PocketPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page" data-auth-required>
+  <header class="app-header">
+    <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search" aria-label="Search PocketPal"></label>
+    <div class="header-actions"><button class="header-icon" type="button" aria-label="Notifications">♧</button><span class="user-avatar" aria-hidden="true" data-user-avatar>?</span><span class="student-name" data-user-name>Student</span></div>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">☰</button>
+  </header>
+
+  <div class="app-layout">
+    <aside class="app-sidebar" id="app-sidebar">
+      <a class="app-brand" href="dashboard.html"><span class="brand-square" aria-hidden="true">P</span><span>PocketPal</span></a>
+      <nav aria-label="Main navigation">
+        <p class="nav-section-label">Overview</p>
+        <a class="side-link" href="dashboard.html"><span class="side-icon">⌂</span>Dashboard</a>
+        <a class="side-link" href="expenses.html"><span class="side-icon">↗</span>Expenses</a>
+        <a class="side-link is-active" href="budgets.html" aria-current="page"><span class="side-icon">▤</span>Budgets</a>
+        <a class="side-link" href="reports.html"><span class="side-icon">◷</span>Reports</a>
+        <a class="side-link" href="financial-coach.html"><span class="side-icon">✧</span>Financial Coach</a>
+        <p class="nav-section-label account-label">Account</p>
+        <a class="side-link" href="profile.html"><span class="side-icon">◎</span>Profile</a>
+        <a class="side-link" href="contact.html"><span class="side-icon">?</span>Contact</a>
+      </nav>
+      <div class="sidebar-bottom"><p>A simple plan can make a difference.</p><a href="contact.html">Need help? Contact us →</a></div>
+    </aside>
+
+    <main class="budgets-content">
+      <header class="budgets-heading">
+        <div><h1>Budgets</h1><p>Plan your spending and stay on track.</p></div>
+        <div class="budgets-heading-actions"><label class="budget-month-picker"><span class="visually-hidden">Selected budget month</span><input type="month" data-selected-month aria-label="Selected budget month"></label><button class="button-primary create-budget-button" type="button" data-open-budget>＋ <span>Create Budget</span></button></div>
+      </header>
+
+      <p class="budgets-state" data-budgets-state role="status" aria-live="polite">Loading your budgets…</p>
+      <div class="budgets-error" data-budgets-error hidden><span>We couldn’t load your budgets and transactions. Check your connection and Firestore access, then try again.</span><button type="button" class="button-secondary" data-retry-budgets>Try again</button></div>
+
+      <section class="monthly-budget-card" data-monthly-summary hidden aria-label="Selected month budget summary">
+        <div class="monthly-budget-details"><span>Monthly budget</span><strong data-total-budget>—</strong><p><span data-total-spent>—</span> spent <i aria-hidden="true">·</i> <span data-total-remaining-copy>—</span></p></div>
+        <div class="monthly-budget-progress"><div class="budget-progress-track" role="progressbar" aria-label="Monthly budget used" aria-valuemin="0" aria-valuemax="100" data-total-progress><span data-total-progress-fill></span></div><small data-total-progress-label></small></div>
+      </section>
+
+      <section class="budget-categories-section" aria-labelledby="budget-categories-title">
+        <header class="budget-categories-heading"><div><h2 id="budget-categories-title">Your budget categories</h2><p>Manage your monthly limits by category.</p></div></header>
+        <div class="budget-categories-grid" data-budget-cards></div>
+      </section>
+    </main>
+
+    <footer class="app-footer"><span>© 2026 PocketPal</span><nav aria-label="Footer navigation"><span>Privacy Policy</span><span>Terms of Service</span><a href="contact.html">Help &amp; Support</a></nav></footer>
+  </div>
+
+  <dialog class="budget-dialog" data-budget-dialog aria-labelledby="budget-dialog-title">
+    <form class="budget-form" data-budget-form>
+      <div class="budget-dialog-heading"><div><p class="budget-dialog-kicker">PLAN THIS MONTH</p><h2 id="budget-dialog-title" data-budget-dialog-title>Create budget</h2></div><button type="button" class="dialog-close" aria-label="Close dialog" data-close-budget>×</button></div>
+      <p class="budget-form-month" data-budget-form-month></p>
+      <div class="form-field"><label for="budget-category">Category</label><input id="budget-category" name="category" list="budget-category-suggestions" maxlength="80" autocomplete="off" placeholder="e.g. Groceries" required><datalist id="budget-category-suggestions"><option value="Rent &amp; bills"><option value="Groceries"><option value="Transport"><option value="Food &amp; dining"><option value="Education"><option value="Housing"><option value="Health"><option value="Other"></datalist></div>
+      <div class="form-field"><label for="budget-limit">Monthly limit</label><div class="amount-input-wrap"><span aria-hidden="true">$</span><input id="budget-limit" name="monthlyLimit" type="number" inputmode="decimal" min="0.01" max="10000000" step="0.01" placeholder="0.00" required></div></div>
+      <p class="budget-form-feedback" data-budget-form-feedback aria-live="polite"></p>
+      <div class="budget-form-actions"><button type="button" class="button-secondary" data-close-budget>Cancel</button><button type="submit" class="button-primary" data-save-budget>Save budget</button></div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js" defer></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/budget.js"></script>
+</body>
+</html>

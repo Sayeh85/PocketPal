@@ -1,0 +1,4 @@
+transformers==5.25.1
+google-auth==2.63.2
+CacheControl>=0.14,<1
+requests>=2.32,<3

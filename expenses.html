@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a36">
+  <meta name="description" content="Track and manage your PocketPal income and expenses.">
+  <title>Expenses · PocketPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page" data-auth-required>
+  <header class="app-header">
+    <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search" aria-label="Search PocketPal"></label>
+    <div class="header-actions"><button class="header-icon" type="button" aria-label="Notifications">♧</button><span class="user-avatar" aria-hidden="true" data-user-avatar>?</span><span class="student-name" data-user-name>Student</span></div>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">☰</button>
+  </header>
+
+  <div class="app-layout">
+    <aside class="app-sidebar" id="app-sidebar">
+      <a class="app-brand" href="dashboard.html"><span class="brand-square" aria-hidden="true">P</span><span>PocketPal</span></a>
+      <nav aria-label="Main navigation">
+        <p class="nav-section-label">Overview</p>
+        <a class="side-link" href="dashboard.html"><span class="side-icon">⌂</span>Dashboard</a>
+        <a class="side-link is-active" href="expenses.html" aria-current="page"><span class="side-icon">↗</span>Expenses</a>
+        <a class="side-link" href="budgets.html"><span class="side-icon">▤</span>Budgets</a>
+        <a class="side-link" href="reports.html"><span class="side-icon">◷</span>Reports</a>
+        <a class="side-link" href="financial-coach.html"><span class="side-icon">✧</span>Financial Coach</a>
+        <p class="nav-section-label account-label">Account</p>
+        <a class="side-link" href="profile.html"><span class="side-icon">◎</span>Profile</a>
+        <a class="side-link" href="contact.html"><span class="side-icon">?</span>Contact</a>
+      </nav>
+      <div class="sidebar-bottom"><p>A simple plan can make a difference.</p><a href="contact.html">Need help? Contact us →</a></div>
+    </aside>
+
+    <main class="expenses-content">
+      <header class="expenses-heading">
+        <div><h1>Expenses</h1><p>Track and manage where your money goes.</p></div>
+        <button class="button-primary add-expense-button" type="button" data-open-transaction>＋ <span>Add Expense</span></button>
+      </header>
+
+      <section class="expenses-summary" aria-label="Monthly transaction summary">
+        <article class="expenses-summary-card"><span>Total spent</span><strong data-summary-spent>—</strong><small>This month</small></article>
+        <article class="expenses-summary-card"><span>Transactions</span><strong data-summary-count>—</strong><small>This month</small></article>
+        <article class="expenses-summary-card"><span>Top category</span><strong data-summary-category>—</strong><small data-summary-category-total>This month</small></article>
+      </section>
+
+      <section class="content-card expenses-panel" aria-labelledby="all-transactions-title">
+        <div class="expenses-panel-heading"><h2 id="all-transactions-title">All transactions</h2></div>
+        <div class="expenses-filters" aria-label="Filter transactions">
+          <label class="expenses-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search expenses..." aria-label="Search transactions" data-transaction-search></label>
+          <label class="visually-hidden" for="transaction-type-filter">Transaction type</label>
+          <select id="transaction-type-filter" data-type-filter aria-label="Filter by transaction type">
+            <option value="all">All types</option><option value="expense">Expenses</option><option value="income">Income</option>
+          </select>
+          <label class="visually-hidden" for="transaction-category-filter">Category</label>
+          <select id="transaction-category-filter" data-category-filter aria-label="Filter by category"><option value="all">All categories</option></select>
+          <label class="visually-hidden" for="transaction-date-filter">Date range</label>
+          <select id="transaction-date-filter" data-date-filter aria-label="Filter by date">
+            <option value="all">Any date</option><option value="today">Today</option><option value="7days">Last 7 days</option><option value="30days">Last 30 days</option><option value="month">This month</option><option value="custom">Custom range</option>
+          </select>
+          <div class="custom-date-range" data-custom-date-range hidden>
+            <label><span>From</span><input type="date" aria-label="Start date" data-date-from></label>
+            <label><span>To</span><input type="date" aria-label="End date" data-date-to></label>
+          </div>
+        </div>
+        <p class="expenses-state" data-expenses-state role="status" aria-live="polite">Loading transactions…</p>
+        <div class="expenses-table-wrap" data-expenses-table-wrap hidden>
+          <table class="expenses-table">
+            <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Category</th><th scope="col">Payment</th><th scope="col" class="amount-column">Amount</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody data-transaction-rows></tbody>
+          </table>
+        </div>
+        <div class="expenses-pagination" data-expenses-pagination hidden>
+          <span data-pagination-summary></span>
+          <nav aria-label="Transaction pages" data-pagination-controls></nav>
+        </div>
+        <div class="expenses-error" data-expenses-error hidden><span>We couldn’t load your transactions. Check your connection and Firestore access, then try again.</span><button type="button" class="button-secondary" data-retry-transactions>Try again</button></div>
+      </section>
+    </main>
+
+    <footer class="app-footer"><span>© 2026 PocketPal</span><nav aria-label="Footer navigation"><span>Privacy Policy</span><span>Terms of Service</span><a href="contact.html">Help &amp; Support</a></nav></footer>
+  </div>
+
+  <dialog class="transaction-dialog" data-transaction-dialog aria-labelledby="transaction-dialog-title">
+    <form class="transaction-form" data-transaction-form>
+      <div class="transaction-dialog-heading"><div><p class="transaction-dialog-kicker">YOUR MONEY, YOUR PLAN</p><h2 id="transaction-dialog-title" data-dialog-title>Add transaction</h2></div><button type="button" class="dialog-close" aria-label="Close dialog" data-close-dialog>×</button></div>
+      <div class="transaction-form-grid">
+        <div class="form-field"><label for="transaction-kind">Type</label><select id="transaction-kind" name="type" required><option value="expense">Expense</option><option value="income">Income</option></select></div>
+        <div class="form-field"><label for="transaction-amount">Amount</label><div class="amount-input-wrap"><span aria-hidden="true">$</span><input id="transaction-amount" name="amount" type="number" inputmode="decimal" min="0.01" max="10000000" step="0.01" placeholder="0.00" required></div></div>
+        <div class="form-field"><label for="transaction-description">Description</label><input id="transaction-description" name="description" maxlength="200" autocomplete="off" placeholder="e.g. Textbooks" required></div>
+        <div class="form-field"><label for="transaction-category">Category</label><input id="transaction-category" name="category" list="transaction-category-options" maxlength="80" placeholder="e.g. Education" required><datalist id="transaction-category-options"><option value="Food &amp; Drink"><option value="Shopping"><option value="Transport"><option value="Bills"><option value="Education"><option value="Housing"><option value="Health"><option value="Income"><option value="Other"></datalist></div>
+        <div class="form-field"><label for="transaction-payment">Payment method</label><input id="transaction-payment" name="paymentMethod" list="payment-method-options" maxlength="80" placeholder="e.g. Debit" required><datalist id="payment-method-options"><option value="Debit"><option value="Credit card"><option value="Cash"><option value="Direct deposit"><option value="Bank transfer"><option value="Other"></datalist></div>
+        <div class="form-field"><label for="transaction-date">Date</label><input id="transaction-date" name="date" type="date" required></div>
+      </div>
+      <p class="transaction-form-feedback" data-form-feedback aria-live="polite"></p>
+      <div class="transaction-form-actions"><button type="button" class="button-secondary" data-close-dialog>Cancel</button><button type="submit" class="button-primary" data-save-transaction>Save transaction</button></div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js" defer></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/expenses.js"></script>
+</body>
+</html>

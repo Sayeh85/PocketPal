@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a36">
+  <meta name="description" content="Get privacy-conscious financial learning suggestions in PocketPal.">
+  <title>Financial Coach · PocketPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page" data-auth-required>
+  <header class="app-header">
+    <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search" aria-label="Search PocketPal"></label>
+    <div class="header-actions"><button class="header-icon" type="button" aria-label="Notifications">♧</button><span class="user-avatar" aria-hidden="true" data-user-avatar>?</span><span class="student-name" data-user-name>Student</span></div>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">☰</button>
+  </header>
+
+  <div class="app-layout">
+    <aside class="app-sidebar" id="app-sidebar">
+      <a class="app-brand" href="dashboard.html"><span class="brand-square" aria-hidden="true">P</span><span>PocketPal</span></a>
+      <nav aria-label="Main navigation">
+        <p class="nav-section-label">Overview</p>
+        <a class="side-link" href="dashboard.html"><span class="side-icon">⌂</span>Dashboard</a>
+        <a class="side-link" href="expenses.html"><span class="side-icon">↕</span>Expenses</a>
+        <a class="side-link" href="budgets.html"><span class="side-icon">▤</span>Budgets</a>
+        <a class="side-link" href="reports.html"><span class="side-icon">◷</span>Reports</a>
+        <a class="side-link is-active" href="financial-coach.html" aria-current="page"><span class="side-icon">✧</span>Financial Coach</a>
+        <p class="nav-section-label account-label">Account</p>
+        <a class="side-link" href="profile.html"><span class="side-icon">◎</span>Profile</a>
+        <a class="side-link" href="contact.html"><span class="side-icon">?</span>Contact</a>
+      </nav>
+      <div class="sidebar-bottom"><p>A simple plan can make a difference.</p><a href="contact.html">Need help? Contact us →</a></div>
+    </aside>
+
+    <main class="coach-content">
+      <header class="coach-heading"><h1>Financial Coach</h1><p>Personalized guidance to help you make confident money decisions.</p></header>
+
+      <section class="content-card coach-intro" aria-label="About the Financial Coach">
+        <span class="coach-avatar" aria-hidden="true">✧</span>
+        <div><h2>Your personal AI money coach</h2><p>Ask questions about budgeting, saving, and building healthier financial habits.</p><small>Your real PocketPal figures stay on this page. AI responses are general educational suggestions.</small></div>
+      </section>
+
+      <section class="coach-privacy content-card" aria-labelledby="coach-privacy-title">
+        <div class="coach-privacy-copy"><h2 id="coach-privacy-title">Choose how you want to use the Coach</h2>
+          <p>AI is off until you opt in. If enabled, PocketPal sends a locally rewritten general topic and broad, non-numeric observations to the public Hugging Face Space. It never sends your typed message or chat history, identity, credentials, transactions, or exact financial figures. Hugging Face is a third-party service and may be unavailable.</p>
+          <p class="coach-mode-status" data-coach-mode role="status" aria-live="polite">Local rule-based suggestions are available. No information has been sent to Hugging Face.</p>
+        </div>
+        <div class="coach-privacy-actions">
+          <label class="coach-consent-check"><input type="checkbox" data-coach-consent><span>I understand and consent to sending the privacy-safe topic and broad observations described above to the public Hugging Face Space.</span></label>
+          <button class="button-primary" type="button" data-enable-ai disabled>Enable AI</button>
+          <button class="button-secondary" type="button" data-disable-ai hidden>Use local mode</button>
+        </div>
+      </section>
+
+      <div class="coach-workspace">
+        <section class="content-card coach-chat" aria-labelledby="coach-conversation-title">
+          <div class="coach-chat-heading"><h2 id="coach-conversation-title">Conversation</h2><span class="coach-loading-label" data-coach-loading hidden>Thinking…</span></div>
+          <div class="coach-data-state" data-coach-data-state role="status" aria-live="polite">Loading your PocketPal records…</div>
+          <div class="coach-messages" data-coach-messages aria-live="polite" aria-relevant="additions"><p class="coach-empty-message">Your conversation will appear here. Start with a suggested question or ask about a general money habit.</p></div>
+          <form class="coach-question-form" data-coach-form>
+            <label class="visually-hidden" for="coach-question">Ask a general money question</label>
+            <textarea id="coach-question" name="question" rows="2" maxlength="500" placeholder="Ask a general question about budgeting or saving…" required></textarea>
+            <button class="coach-send" type="submit" aria-label="Send question" data-coach-send>↑</button>
+          </form>
+          <p class="coach-input-note">For privacy, never enter names, contact details, account details, or transaction descriptions. Your typed text stays in PocketPal; AI receives only a broad topic rewrite.</p>
+        </section>
+
+        <aside class="coach-sidepanels">
+          <section class="content-card coach-prompts" aria-labelledby="coach-prompts-title">
+            <h2 id="coach-prompts-title">Try asking</h2>
+            <div class="coach-prompt-list">
+              <button type="button" data-coach-prompt>How can I reduce my expenses?</button>
+              <button type="button" data-coach-prompt>How should I start an emergency fund?</button>
+              <button type="button" data-coach-prompt>How can I plan for a large purchase?</button>
+              <button type="button" data-coach-prompt>Help me make a simple savings plan.</button>
+            </div>
+          </section>
+
+          <section class="content-card coach-snapshot" aria-labelledby="coach-snapshot-title">
+            <div class="coach-snapshot-heading"><h2 id="coach-snapshot-title">Your money snapshot</h2><button class="text-action compact-action" type="button" data-coach-retry>Refresh</button></div>
+            <p class="coach-snapshot-state" data-snapshot-state role="status" aria-live="polite">Loading your data…</p>
+            <dl class="coach-snapshot-values" data-snapshot-values hidden>
+              <div><dt>Monthly spending</dt><dd data-snapshot-expenses>—</dd></div>
+              <div><dt>Budget remaining</dt><dd data-snapshot-budget>—</dd></div>
+              <div><dt>Savings this month</dt><dd data-snapshot-net>—</dd></div>
+            </dl>
+            <p class="coach-snapshot-disclaimer">AI suggestions are educational, not professional financial advice. Figures are calculated locally and are not sent to the model.</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="app-footer"><span>© 2026 PocketPal</span><nav aria-label="Footer navigation"><span>Privacy Policy</span><span>Terms of Service</span><a href="contact.html">Help &amp; Support</a></nav></footer>
+  </div>
+
+  <script src="js/app.js" defer></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/financial-coach.js"></script>
+</body>
+</html>

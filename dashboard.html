@@ -1,0 +1,97 @@
+firebase login<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a36">
+  <meta name="description" content="A clear view of your student budget, spending, and savings goals.">
+  <title>Dashboard · PocketPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page" data-auth-required>
+  <header class="app-header">
+    <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search" aria-label="Search PocketPal"></label>
+    <div class="header-actions"><button class="header-icon" type="button" aria-label="Notifications">♧</button><span class="user-avatar" aria-hidden="true" data-user-avatar>?</span><span class="student-name" data-user-name>Student</span></div>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">☰</button>
+  </header>
+
+  <div class="app-layout">
+    <aside class="app-sidebar" id="app-sidebar">
+      <a class="app-brand" href="dashboard.html"><span class="brand-square" aria-hidden="true">P</span><span>PocketPal</span></a>
+      <nav aria-label="Main navigation">
+        <p class="nav-section-label">Overview</p>
+        <a class="side-link is-active" href="dashboard.html" aria-current="page"><span class="side-icon">⌂</span>Dashboard</a>
+        <a class="side-link" href="expenses.html"><span class="side-icon">↕</span>Expenses</a>
+        <a class="side-link" href="budgets.html"><span class="side-icon">▤</span>Budgets</a>
+        <a class="side-link" href="reports.html"><span class="side-icon">▥</span>Reports</a>
+        <a class="side-link" href="financial-coach.html"><span class="side-icon">✳</span>Financial Coach</a>
+        <p class="nav-section-label account-label">Account</p>
+        <a class="side-link" href="profile.html"><span class="side-icon">◎</span>Profile</a>
+        <a class="side-link" href="contact.html"><span class="side-icon">✉</span>Contact</a>
+      </nav>
+      <div class="sidebar-bottom"><p>A simple plan can make a difference.</p><a href="contact.html">Need help? Contact us →</a></div>
+    </aside>
+
+    <main class="dashboard-content">
+      <div class="dashboard-heading">
+        <div><h1 data-dashboard-greeting>Good morning!</h1><p class="page-intro">Here’s what’s happening with your finances today!</p></div>
+        <div class="dashboard-filter" data-calendar-filter>
+          <button class="calendar-button" type="button" data-calendar-toggle aria-expanded="false" aria-haspopup="dialog" aria-controls="dashboard-calendar-menu"><span aria-hidden="true">▦</span> Calendar <span aria-hidden="true">⌄</span></button>
+          <form class="dashboard-filter-menu calendar-filter-menu" id="dashboard-calendar-menu" data-calendar-menu role="dialog" aria-label="Choose dashboard date range" hidden>
+            <h2>Choose date range</h2>
+            <label>Start date<input type="date" data-range-start required></label>
+            <label>End date<input type="date" data-range-end required></label>
+            <p class="filter-range-error" data-range-error role="status" aria-live="polite" hidden></p>
+            <button class="button-primary" type="submit">Apply range</button>
+          </form>
+        </div>
+      </div>
+      <p class="dashboard-data-message" id="dashboard-data-message" role="status" aria-live="polite" hidden><span data-dashboard-message></span><button type="button" data-dashboard-retry hidden>Try again</button></p>
+
+      <section class="balance-grid" aria-label="Account summary">
+        <article class="balance-card"><span class="balance-title">Total Balance</span><strong data-dashboard-value="balance">—</strong><span class="balance-caption" data-dashboard-caption="balance">Loading your data…</span></article>
+        <article class="balance-card"><span class="balance-title">Income</span><strong data-dashboard-value="income">—</strong><span class="balance-caption positive" data-dashboard-caption="income">Loading your data…</span></article>
+        <article class="balance-card"><span class="balance-title">Expenses</span><strong data-dashboard-value="expenses">—</strong><span class="balance-caption" data-dashboard-caption="expenses">Loading your data…</span></article>
+        <article class="balance-card"><span class="balance-title">Savings</span><strong data-dashboard-value="savings">—</strong><span class="balance-caption positive" data-dashboard-caption="savings">Loading your data…</span></article>
+      </section>
+
+      <div class="dashboard-middle">
+        <section class="content-card spending-card" id="spending-overview" aria-labelledby="spending-title">
+          <div class="card-heading"><h2 id="spending-title">Spending Overview</h2><div class="dashboard-filter" data-period-filter>
+            <button class="period-select" type="button" data-period-toggle aria-expanded="false" aria-controls="dashboard-period-menu"><span data-period-label>This Week</span><span aria-hidden="true">⌄</span></button>
+            <div class="dashboard-filter-menu period-filter-menu" id="dashboard-period-menu" data-period-menu role="group" aria-label="Choose spending period" hidden>
+              <button type="button" data-period-option="this-week" aria-pressed="true">This Week</button>
+              <button type="button" data-period-option="last-week" aria-pressed="false">Last Week</button>
+              <button type="button" data-period-option="this-month" aria-pressed="false">This Month</button>
+              <button type="button" data-period-option="last-month" aria-pressed="false">Last Month</button>
+            </div>
+          </div></div>
+          <div class="spending-content">
+            <div class="trend-chart"><div class="chart-topline"><span data-chart-period-title>Spending this week</span><strong data-weekly-expenses>—</strong></div><div class="chart-grid" data-week-chart role="img" aria-label="Loading expense totals"><div class="chart-y-labels" data-chart-y-labels></div><div class="chart-bars" data-chart-bars></div></div><div class="chart-x-labels" data-chart-x-labels></div><p class="dashboard-empty-note" data-week-empty hidden>No expense transactions in this period.</p></div>
+            <div class="category-chart"><h3>Categories</h3><div class="donut-chart is-empty" data-category-chart role="img" aria-label="No spending data yet"><span>—</span></div><ul class="legend-list" data-category-legend></ul><p class="dashboard-empty-note" data-category-empty hidden>No expense transactions in this period.</p></div>
+          </div>
+          <a class="text-action" href="reports.html">View full report <span aria-hidden="true">→</span></a>
+        </section>
+
+        <section class="content-card transactions-card" id="transactions" aria-labelledby="transactions-title">
+          <div class="card-heading"><h2 id="transactions-title">Recent transactions</h2><a class="text-action compact-action" href="expenses.html">View All</a></div>
+          <div class="transaction-list" data-recent-transactions><p class="dashboard-empty-state">Loading transactions…</p></div>
+        </section>
+      </div>
+
+      <section class="dashboard-bottom" aria-label="Budget, goals, and tips">
+        <article class="content-card bottom-card" id="budget-overview"><div class="card-heading"><h2>Budget Overview</h2><a class="text-action compact-action" href="budgets.html">View All</a></div><ul class="budget-list" data-budget-list><li class="dashboard-empty-state">Loading budgets…</li></ul></article>
+        <article class="content-card bottom-card goals-card" id="goals-progress"><div class="card-heading"><h2>Goals Progress</h2><a class="text-action compact-action" href="#goals-progress">View All</a></div><ul class="goal-list" data-goals-list><li class="dashboard-empty-state">Loading goals…</li></ul></article>
+        <article class="content-card tips-card" id="financial-tips"><div class="card-heading"><h2>Financial Tips</h2></div><div class="tip-content"><span class="tip-illustration" aria-hidden="true">✳</span><span class="tip-label">A POCKET-SIZED TIP</span><h3>Give every dollar a job.</h3><p>Try planning for the small purchases too. They can add up over a busy school week.</p><a class="text-action" href="#budget-overview">Explore budgeting <span aria-hidden="true">→</span></a></div><div class="tip-dots" aria-label="Tip 1 of 3"><span class="selected"></span><span></span><span></span></div></article>
+      </section>
+    </main>
+    <footer class="app-footer"><span>© 2026 PocketPal</span><nav aria-label="Footer navigation"><span>Privacy Policy</span><span>Terms of Service</span><a href="contact.html">Help &amp; Support</a></nav></footer>
+  </div>
+  <script src="js/app.js" defer></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

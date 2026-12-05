@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a36">
+  <meta name="description" content="Manage your PocketPal profile and account security.">
+  <title>Profile · PocketPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page" data-auth-required>
+  <header class="app-header">
+    <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search" aria-label="Search PocketPal"></label>
+    <div class="header-actions"><button class="header-icon" type="button" aria-label="Notifications">♧</button><span class="user-avatar" aria-hidden="true" data-user-avatar>?</span><span class="student-name" data-user-name>Student</span></div>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">☰</button>
+  </header>
+
+  <div class="app-layout">
+    <aside class="app-sidebar" id="app-sidebar">
+      <a class="app-brand" href="dashboard.html"><span class="brand-square" aria-hidden="true">P</span><span>PocketPal</span></a>
+      <nav aria-label="Main navigation">
+        <p class="nav-section-label">Overview</p>
+        <a class="side-link" href="dashboard.html"><span class="side-icon">⌂</span>Dashboard</a>
+        <a class="side-link" href="expenses.html"><span class="side-icon">↕</span>Expenses</a>
+        <a class="side-link" href="budgets.html"><span class="side-icon">▤</span>Budgets</a>
+        <a class="side-link" href="reports.html"><span class="side-icon">▥</span>Reports</a>
+        <a class="side-link" href="financial-coach.html"><span class="side-icon">✳</span>Financial Coach</a>
+        <p class="nav-section-label account-label">Account</p>
+        <a class="side-link is-active" href="profile.html" aria-current="page"><span class="side-icon">⚙</span>Profile</a>
+        <a class="side-link" href="contact.html"><span class="side-icon">✉</span>Contact</a>
+      </nav>
+      <div class="sidebar-bottom"><p>A simple plan can make a difference.</p><a href="contact.html">Need help? Contact us →</a></div>
+    </aside>
+
+    <main class="profile-content">
+      <header class="profile-heading">
+        <h1>Profile</h1>
+        <p>Manage your account and personal preferences.</p>
+      </header>
+      <p class="profile-state" data-profile-state role="status" aria-live="polite">Loading your profile…</p>
+      <button class="button-secondary profile-retry-button" type="button" data-retry-profile hidden>Try again</button>
+      <div class="profile-grid" data-profile-grid hidden>
+        <section class="content-card profile-personal-card" aria-labelledby="profile-personal-title">
+          <header class="profile-card-heading">
+            <h2 id="profile-personal-title">Personal information</h2>
+            <p>Update the details associated with your account.</p>
+          </header>
+          <div class="profile-avatar-row">
+            <span class="profile-avatar" aria-hidden="true" data-profile-avatar>?</span>
+          </div>
+          <form class="profile-form" data-profile-form>
+            <fieldset class="profile-fieldset" data-profile-fields disabled>
+              <div class="form-field">
+                <label for="profile-name">Full name</label>
+                <input id="profile-name" name="name" autocomplete="name" maxlength="120" required>
+              </div>
+              <div class="form-field">
+                <label for="profile-email">Email address</label>
+                <input id="profile-email" name="email" type="email" autocomplete="email" readonly>
+              </div>
+              <div class="form-field">
+                <label for="profile-country">Country</label>
+                <input id="profile-country" name="country" autocomplete="country-name" maxlength="120" placeholder="Add your country">
+              </div>
+              <div class="form-field">
+                <label for="profile-study-status">Study status</label>
+                <input id="profile-study-status" name="studyStatus" maxlength="120" placeholder="Add your study status">
+              </div>
+            </fieldset>
+            <p class="form-feedback profile-feedback" data-profile-feedback role="status" aria-live="polite"></p>
+            <button class="button-primary profile-save-button" type="submit" data-profile-save disabled>Save Changes</button>
+          </form>
+        </section>
+
+        <div class="profile-side-column">
+          <section class="content-card profile-info-card" aria-labelledby="profile-preferences-title">
+            <header class="profile-card-heading">
+              <h2 id="profile-preferences-title">Preferences</h2>
+              <p>Customize your PocketPal experience.</p>
+            </header>
+            <form class="profile-preferences-form" data-preferences-form>
+              <dl class="profile-preferences">
+                <div>
+                  <dt><label for="profile-currency">Currency</label></dt>
+                  <dd><select id="profile-currency" name="currency" data-profile-currency required disabled>
+                    <option value="" selected disabled>Select currency</option>
+                    <option value="CAD">CAD — Canadian Dollar</option>
+                    <option value="USD">USD — US Dollar</option>
+                    <option value="EUR">EUR — Euro</option>
+                  </select></dd>
+                </div>
+                <div>
+                  <dt><label for="profile-language">Language</label></dt>
+                  <dd><select id="profile-language" name="language" data-profile-language required disabled>
+                    <option value="" selected disabled>Select language</option>
+                    <option value="English">English</option>
+                    <option value="French">French</option>
+                  </select></dd>
+                </div>
+                <div class="profile-notifications-row">
+                  <dt>Notifications</dt>
+                  <dd>
+                    <label class="profile-notifications-toggle">
+                      <span data-notifications-label>Not set</span>
+                      <input type="checkbox" role="switch" name="notificationsEnabled" data-profile-notifications disabled>
+                      <span class="profile-toggle-track" aria-hidden="true"></span>
+                    </label>
+                  </dd>
+                </div>
+              </dl>
+              <p class="form-feedback profile-preferences-feedback" data-preferences-feedback role="status" aria-live="polite"></p>
+              <button class="button-primary profile-preferences-save" type="submit" data-preferences-save disabled>Save Preferences</button>
+            </form>
+          </section>
+
+          <section class="content-card profile-info-card profile-security-card" aria-labelledby="profile-security-title">
+            <header class="profile-card-heading">
+              <h2 id="profile-security-title">Security</h2>
+              <p>Keep your account secure.</p>
+            </header>
+            <div class="profile-security-row">
+              <h3>Password</h3>
+              <p data-password-description>Password changes are managed by Firebase Authentication.</p>
+              <button class="button-secondary profile-password-button" type="button" data-open-password hidden>Change password</button>
+              <p class="profile-provider-note" data-password-unavailable hidden></p>
+            </div>
+            <div class="profile-security-row">
+              <h3>Sign-in method</h3>
+              <p data-sign-in-method>Loading…</p>
+            </div>
+            <button class="profile-logout-button" type="button" data-logout>↪ <span>Log out</span></button>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="app-footer"><span>© 2026 PocketPal</span><nav aria-label="Footer navigation"><span>Privacy Policy</span><span>Terms of Service</span><a href="contact.html">Help &amp; Support</a></nav></footer>
+  </div>
+
+  <dialog class="profile-dialog" data-password-dialog aria-labelledby="password-dialog-title">
+    <form class="profile-password-form" data-password-form>
+      <div class="profile-dialog-heading">
+        <div><p class="profile-dialog-kicker">ACCOUNT SECURITY</p><h2 id="password-dialog-title">Change password</h2></div>
+        <button class="dialog-close" type="button" aria-label="Close password dialog" data-close-password>×</button>
+      </div>
+      <div class="form-field">
+        <label for="current-password">Current password</label>
+        <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="form-field">
+        <label for="new-password">New password</label>
+        <input id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+      </div>
+      <div class="form-field">
+        <label for="confirm-new-password">Confirm new password</label>
+        <input id="confirm-new-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+      </div>
+      <p class="form-feedback profile-password-feedback" data-password-feedback role="status" aria-live="polite"></p>
+      <div class="profile-dialog-actions">
+        <button class="button-secondary" type="button" data-close-password>Cancel</button>
+        <button class="button-primary" type="submit" data-password-submit>Update password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js" defer></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>
+

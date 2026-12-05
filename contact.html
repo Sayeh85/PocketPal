@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a36">
+  <meta name="description" content="Get help with your PocketPal account, budget, or expenses.">
+  <title>Contact · PocketPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page" data-auth-required>
+  <header class="app-header">
+    <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search" aria-label="Search PocketPal"></label>
+    <div class="header-actions"><button class="header-icon" type="button" aria-label="Notifications">♧</button><span class="user-avatar" aria-hidden="true" data-user-avatar>?</span><span class="student-name" data-user-name>Student</span></div>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">☰</button>
+  </header>
+
+  <div class="app-layout">
+    <aside class="app-sidebar" id="app-sidebar">
+      <a class="app-brand" href="dashboard.html"><span class="brand-square" aria-hidden="true">P</span><span>PocketPal</span></a>
+      <nav aria-label="Main navigation">
+        <p class="nav-section-label">Overview</p>
+        <a class="side-link" href="dashboard.html"><span class="side-icon">⌂</span>Dashboard</a>
+        <a class="side-link" href="expenses.html"><span class="side-icon">↕</span>Expenses</a>
+        <a class="side-link" href="budgets.html"><span class="side-icon">▤</span>Budgets</a>
+        <a class="side-link" href="reports.html"><span class="side-icon">▥</span>Reports</a>
+        <a class="side-link" href="financial-coach.html"><span class="side-icon">✳</span>Financial Coach</a>
+        <p class="nav-section-label account-label">Account</p>
+        <a class="side-link" href="profile.html"><span class="side-icon">◎</span>Profile</a>
+        <a class="side-link is-active" href="contact.html" aria-current="page"><span class="side-icon">✉</span>Contact</a>
+      </nav>
+      <div class="sidebar-bottom"><p>A simple plan can make a difference.</p><a href="contact.html">Need help? Contact us →</a></div>
+    </aside>
+
+    <main class="contact-content">
+      <header class="contact-heading"><h1>Contact</h1><p>Need help with your account, budget, or expenses? Send us a message.</p></header>
+      <div class="contact-columns">
+        <section class="content-card message-card" aria-labelledby="message-heading">
+          <h2 id="message-heading">Send us a message</h2>
+          <form class="contact-form" data-contact-firestore>
+            <div class="form-field"><label for="contact-name">Full Name</label><input id="contact-name" name="name" autocomplete="name" maxlength="120" placeholder="Enter your full name" required></div>
+            <div class="form-field"><label for="contact-email">Email Address</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Enter your email address" required></div>
+            <div class="form-field"><label for="contact-subject">Subject</label><select id="contact-subject" name="subject" required><option value="" selected disabled>What do you need help with?</option><option>Account support</option><option>Budget question</option><option>Expense tracking</option><option>Feedback</option></select></div>
+            <div class="form-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="5" maxlength="5000" placeholder="Write your message here…" required></textarea></div>
+            <button class="send-button" type="submit" data-contact-submit>Send</button>
+            <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="content-card support-card" aria-labelledby="support-heading">
+          <h2 id="support-heading">Other ways to reach out</h2>
+          <div class="support-method"><span class="support-icon">✉</span><div><h3>Email support</h3><p>Add your support email</p></div></div>
+          <div class="support-method"><span class="support-icon">⌕</span><div><h3>Phone support</h3><p>Add your support phone number</p></div></div>
+          <div class="support-method"><span class="support-icon">◷</span><div><h3>Support hours</h3><p>Add your support availability</p></div></div>
+        </section>
+      </div>
+
+      <section class="faq-section" aria-labelledby="faq-heading">
+        <div class="faq-heading-row"><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+        <div class="faq-cards">
+          <article class="faq-card"><h3>How do I add an expense?</h3><p>Open Expenses and select Add Expense.</p><a href="expenses.html" aria-label="Go to expenses">Learn more →</a></article>
+          <article class="faq-card"><h3>Can I create a monthly budget?</h3><p>Yes. Create a budget and track your progress.</p><a href="budgets.html" aria-label="Go to budgets">Learn more →</a></article>
+          <article class="faq-card"><h3>What does the Financial Coach do?</h3><p>It provides insights based on your spending.</p><a href="financial-coach.html" aria-label="Go to Financial Coach">Learn more →</a></article>
+        </div>
+        <div class="faq-dots" aria-hidden="true"><span class="selected"></span><span></span><span></span></div>
+      </section>
+    </main>
+    <footer class="app-footer"><span>© 2026 PocketPal</span><nav aria-label="Footer navigation"><span>Privacy Policy</span><span>Terms of Service</span><a href="contact.html">Help &amp; Support</a></nav></footer>
+  </div>
+  <script src="js/app.js" defer></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1028">
+  <meta name="description" content="Log in to PocketPal to manage your student finances.">
+  <title>Log in · PocketPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="public-page auth-public-page">
+  <main class="auth-stage">
+    <div class="auth-glow auth-glow-blue" aria-hidden="true"></div><div class="auth-glow auth-glow-violet" aria-hidden="true"></div>
+    <section class="public-auth-card login-card" aria-labelledby="login-title">
+      <a class="public-auth-brand" href="index.html" aria-label="PocketPal home"><span class="brand-square" aria-hidden="true">P</span><span>PocketPal</span></a>
+      <header class="public-auth-heading"><h1 id="login-title">Welcome back</h1><p>Log in to continue managing your money.</p></header>
+      <form id="login-panel" class="public-auth-form">
+        <div class="public-field"><label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required></div>
+        <div class="public-field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+        <div class="public-auth-options"><label class="public-remember"><input id="remember" name="remember" type="checkbox"><span>Remember me</span></label><button class="public-text-button" type="button" data-forgot>Forgot password?</button></div>
+        <button class="public-submit" type="submit">Log in <span aria-hidden="true">→</span></button>
+        <p class="public-feedback form-feedback" aria-live="polite"></p>
+        <div class="public-divider"><span></span><b>OR</b><span></span></div>
+        <button class="public-google-button" type="button" data-google-signin><span class="google-mark" aria-hidden="true">G</span>Continue with Google</button>
+      </form>
+      <p class="public-auth-switch">Don’t have an account? <a href="signup.html">Sign up</a></p>
+    </section>
+  </main>
+  <script src="js/app.js" defer></script>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

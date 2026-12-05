@@ -1,0 +1,185 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Accept normal floating-point representation noise while rejecting values
+    // with meaningful fractions of a cent.
+    function hasCentPrecision(amount) {
+      return (amount * 100) % 1 < 0.000001
+        || (amount * 100) % 1 > 0.999999;
+    }
+
+    match /users/{userId} {
+      function validPreferences(preferences) {
+        return preferences is map
+          && preferences.keys().hasOnly(['currency', 'language', 'notificationsEnabled'])
+          && preferences.keys().hasAll(['currency', 'language', 'notificationsEnabled'])
+          && preferences.currency in ['CAD', 'USD', 'EUR']
+          && preferences.language in ['English', 'French']
+          && preferences.notificationsEnabled is bool;
+      }
+
+      allow get: if isOwner(userId);
+      allow list, delete: if false;
+
+      allow create: if isOwner(userId)
+        && request.resource.data.keys().hasOnly([
+          'uid', 'name', 'email', 'createdAt', 'lastLoginAt', 'country',
+          'studyStatus', 'currency', 'language', 'notificationsEnabled', 'preferences'
+        ])
+        && request.resource.data.keys().hasAll(['uid', 'name', 'email', 'createdAt'])
+        && request.resource.data.uid == userId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 0
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.createdAt is timestamp
+        && (!('lastLoginAt' in request.resource.data) || request.resource.data.lastLoginAt is timestamp)
+        && (!('country' in request.resource.data) || request.resource.data.country is string)
+        && (!('studyStatus' in request.resource.data) || request.resource.data.studyStatus is string)
+        && (!('currency' in request.resource.data) || request.resource.data.currency is string)
+        && (!('language' in request.resource.data) || request.resource.data.language is string)
+        && (!('notificationsEnabled' in request.resource.data) || request.resource.data.notificationsEnabled is bool)
+        && (!('preferences' in request.resource.data) || validPreferences(request.resource.data.preferences));
+
+      allow update: if isOwner(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'lastLoginAt', 'country', 'studyStatus', 'currency',
+          'language', 'notificationsEnabled', 'preferences'
+        ])
+        && (!('name' in request.resource.data)
+          || (request.resource.data.name is string
+            && request.resource.data.name.size() > 0
+            && request.resource.data.name.size() <= 120))
+        && (!('lastLoginAt' in request.resource.data) || request.resource.data.lastLoginAt is timestamp)
+        && (!('country' in request.resource.data) || request.resource.data.country is string)
+        && (!('studyStatus' in request.resource.data) || request.resource.data.studyStatus is string)
+        && (!('currency' in request.resource.data) || request.resource.data.currency is string)
+        && (!('language' in request.resource.data) || request.resource.data.language is string)
+        && (!('notificationsEnabled' in request.resource.data) || request.resource.data.notificationsEnabled is bool)
+        && (!('preferences' in request.resource.data) || validPreferences(request.resource.data.preferences));
+
+      match /transactions/{transactionId} {
+        function validTransaction(data) {
+          return data.keys().hasOnly([
+              'type', 'amount', 'description', 'category', 'paymentMethod', 'date', 'createdAt'
+            ])
+            && data.keys().hasAll([
+              'type', 'amount', 'description', 'category', 'paymentMethod', 'date', 'createdAt'
+            ])
+            && (data.type == 'expense' || data.type == 'income')
+            && data.amount is number
+            && data.amount > 0
+            && data.amount <= 10000000
+            && hasCentPrecision(data.amount)
+            && data.description is string
+            && data.description.size() > 0
+            && data.description.size() <= 200
+            && data.category is string
+            && data.category.size() > 0
+            && data.category.size() <= 80
+            && data.paymentMethod is string
+            && data.paymentMethod.size() <= 80
+            && data.date is timestamp
+            && data.createdAt is timestamp;
+        }
+
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && validTransaction(request.resource.data);
+        allow update: if isOwner(userId)
+          && validTransaction(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId);
+      }
+
+      match /budgets/{budgetId} {
+        function validBudget(data) {
+          return data.keys().hasOnly(['category', 'monthlyLimit', 'monthKey', 'createdAt', 'updatedAt'])
+            && data.keys().hasAll(['category', 'monthlyLimit', 'monthKey', 'createdAt'])
+            && data.category is string
+            && data.category.size() > 0
+            && data.category.size() <= 80
+            && data.monthlyLimit is number
+            && data.monthlyLimit > 0
+            && data.monthlyLimit <= 10000000
+            && hasCentPrecision(data.monthlyLimit)
+            && data.monthKey is string
+            && data.monthKey.matches('^[0-9]{4}-(0[1-9]|1[0-2])$')
+            && data.createdAt is timestamp
+            && (!('updatedAt' in data) || data.updatedAt is timestamp);
+        }
+
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && validBudget(request.resource.data);
+        allow update: if isOwner(userId)
+          && validBudget(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId);
+      }
+
+      match /goals/{goalId} {
+        function validGoal(data) {
+          return data.keys().hasOnly(['name', 'targetAmount', 'savedAmount', 'targetDate', 'createdAt'])
+            && data.keys().hasAll(['name', 'targetAmount', 'savedAmount', 'targetDate', 'createdAt'])
+            && data.name is string
+            && data.name.size() > 0
+            && data.name.size() <= 120
+            && data.targetAmount is number
+            && data.targetAmount > 0
+            && data.targetAmount <= 10000000
+            && hasCentPrecision(data.targetAmount)
+            && data.savedAmount is number
+            && data.savedAmount >= 0
+            && data.savedAmount <= 10000000
+            && hasCentPrecision(data.savedAmount)
+            && (data.targetDate == null || data.targetDate is timestamp)
+            && data.createdAt is timestamp;
+        }
+
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && validGoal(request.resource.data);
+        allow update: if isOwner(userId)
+          && validGoal(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId);
+      }
+
+      match /supportMessages/{messageId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && request.resource.data.keys().hasOnly(['name', 'email', 'subject', 'message', 'createdAt', 'status'])
+          && request.resource.data.keys().hasAll(['name', 'email', 'subject', 'message', 'createdAt', 'status'])
+          && request.resource.data.name is string
+          && request.resource.data.email is string
+          && request.resource.data.subject is string
+          && request.resource.data.message is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 120
+          && request.resource.data.email.size() > 0
+          && request.resource.data.email.size() <= 254
+          && request.resource.data.email.matches('^[^ @]+@[^ @]+\\.[^ @]+$')
+          && (!('email' in request.auth.token)
+            || request.resource.data.email == request.auth.token.email)
+          && request.resource.data.subject.size() > 0
+          && request.resource.data.subject.size() <= 160
+          && request.resource.data.message.size() > 0
+          && request.resource.data.message.size() <= 5000
+          && request.resource.data.createdAt is timestamp
+          && request.resource.data.status == 'new';
+        allow update, delete: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a36">
+  <meta name="description" content="Review your income, expenses, and spending trends in PocketPal.">
+  <title>Reports · PocketPal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page" data-auth-required>
+  <header class="app-header">
+    <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search" aria-label="Search PocketPal"></label>
+    <div class="header-actions"><button class="header-icon" type="button" aria-label="Notifications">♧</button><span class="user-avatar" aria-hidden="true" data-user-avatar>?</span><span class="student-name" data-user-name>Student</span></div>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">☰</button>
+  </header>
+
+  <div class="app-layout">
+    <aside class="app-sidebar" id="app-sidebar">
+      <a class="app-brand" href="dashboard.html"><span class="brand-square" aria-hidden="true">P</span><span>PocketPal</span></a>
+      <nav aria-label="Main navigation">
+        <p class="nav-section-label">Overview</p>
+        <a class="side-link" href="dashboard.html"><span class="side-icon">⌂</span>Dashboard</a>
+        <a class="side-link" href="expenses.html"><span class="side-icon">↗</span>Expenses</a>
+        <a class="side-link" href="budgets.html"><span class="side-icon">▤</span>Budgets</a>
+        <a class="side-link is-active" href="reports.html" aria-current="page"><span class="side-icon">◷</span>Reports</a>
+        <a class="side-link" href="financial-coach.html"><span class="side-icon">✧</span>Financial Coach</a>
+        <p class="nav-section-label account-label">Account</p>
+        <a class="side-link" href="profile.html"><span class="side-icon">◎</span>Profile</a>
+        <a class="side-link" href="contact.html"><span class="side-icon">?</span>Contact</a>
+      </nav>
+      <div class="sidebar-bottom"><p>A simple plan can make a difference.</p><a href="contact.html">Need help? Contact us →</a></div>
+    </aside>
+
+    <main class="reports-content">
+      <header class="reports-heading">
+        <div><h1>Reports</h1><p>Understand your financial habits over time.</p></div>
+        <label class="reports-period-picker"><span class="visually-hidden">Report period</span><select data-report-period aria-label="Report period"><option value="1">This month</option><option value="3">Last 3 months</option><option value="6" selected>Last 6 months</option><option value="12">Last 12 months</option></select></label>
+      </header>
+
+      <div class="reports-state" data-reports-state role="status" aria-live="polite">Loading your reports…</div>
+      <div class="reports-error" data-reports-error hidden><span>We couldn’t load your transactions and budgets. Check your connection and Firestore access, then try again.</span><button type="button" class="button-secondary" data-retry-reports>Try again</button></div>
+
+      <div class="reports-content-grid" data-reports-content hidden>
+        <section class="reports-summary" aria-label="Financial summary for selected period">
+          <article class="report-metric-card"><span>Total income</span><strong data-report-income>—</strong><small data-report-income-compare></small></article>
+          <article class="report-metric-card"><span>Total expenses</span><strong data-report-expenses>—</strong><small data-report-expenses-compare></small></article>
+          <article class="report-metric-card"><span>Net savings</span><strong data-report-net>—</strong><small data-report-net-caption>Income minus expenses</small></article>
+        </section>
+
+        <section class="reports-charts" aria-label="Financial charts">
+          <article class="content-card report-trend-card" aria-labelledby="income-expenses-title">
+            <header class="report-card-heading">
+              <div><h2 id="income-expenses-title">Income vs. expenses</h2><p>Monthly comparison</p></div>
+              <div class="report-legend" aria-label="Chart legend"><span><i class="legend-income"></i>Income</span><span><i class="legend-expense"></i>Expenses</span></div>
+            </header>
+            <div class="report-chart-scroll">
+              <div class="report-chart" data-income-expense-chart role="img" aria-label="Monthly income and expenses chart">
+                <div class="report-chart-gridlines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="report-month-bars" data-month-bars></div>
+                <div class="report-month-labels" data-month-labels></div>
+              </div>
+            </div>
+            <p class="report-chart-empty" data-chart-empty hidden>No income or expense transactions in this period.</p>
+          </article>
+
+          <article class="content-card report-categories-card" aria-labelledby="category-spending-title">
+            <header class="report-card-heading"><div><h2 id="category-spending-title">Spending by category</h2><p>Expenses in the selected period</p></div></header>
+            <div class="report-category-list" data-report-categories></div>
+            <p class="report-chart-empty" data-category-chart-empty hidden>No expense transactions in this period.</p>
+          </article>
+        </section>
+
+        <section class="content-card report-insights" aria-labelledby="report-insights-title">
+          <h2 id="report-insights-title">Your financial insights</h2>
+          <div class="report-insights-grid" data-report-insights></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer"><span>© 2026 PocketPal</span><nav aria-label="Footer navigation"><span>Privacy Policy</span><span>Terms of Service</span><a href="contact.html">Help &amp; Support</a></nav></footer>
+  </div>
+
+  <script src="js/app.js" defer></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/insights.js"></script>
+</body>
+</html>
