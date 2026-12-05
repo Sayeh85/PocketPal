@@ -109,9 +109,15 @@ Signup creates `users/{uid}`. The app stores `transactions`, `budgets`, `goals`,
 
 ## Testing and current limitations
 
-During development, I reported manually testing transaction creation and seeing the Dashboard update, checking a budget against an expense, trying the Reports date filters, and receiving a real AI-generated Coach response. These were manual checks at the time, not a complete final QA pass. There is no automated test suite in the project.
+During the final checks, I tested the following features on the deployed website:
 
-Before a final demonstration, check the Firebase Console settings and deployed rules, and test login and the AI request in the environment you plan to use. The shared Hugging Face quota may not be available when you need it.
+- The Landing page loads successfully.
+- Firebase login works on the live website.
+- User records are created and stored separately in Firestore.
+- The Financial Coach interface works, although AI availability depends on the public Hugging Face Space and its shared quota.
+- The Firestore security rules were reviewed to check user-based data access.
+
+These were manual tests. The project does not include an automated test suite. Not every feature has been tested through a complete automated or regression testing process.
 
 - The logo is AI-generated, but the tool and original prompt are unknown.
 - The profile saves a notifications preference, but PocketPal does not send push or email notifications.
