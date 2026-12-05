@@ -79,6 +79,11 @@ I worked through the project with Codex in stages. I reviewed the work and appro
 - **Git setup on this Mac:** Git was blocked by the unaccepted Xcode license, and this project folder has no `.git` repository. There are no local commits or GitHub remote configured here, so setting up version control is still outstanding if the assignment requires it.
 
 ## Run PocketPal locally
+### Live website
+
+PocketPal is deployed using Firebase Hosting and can be accessed here:
+
+https://pocketpal-80062.web.app
 
 1. Open this project folder in Visual Studio Code.
 2. Install or enable the **Live Server** extension if needed.
