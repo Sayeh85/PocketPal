@@ -48,7 +48,9 @@ The Space runs on shared ZeroGPU resources. It may queue, become unavailable, or
 
 ## AI-generated logo and image prompts
 
-The PocketPal logo was generated with an AI tool. I don't have the tool name or the original prompt in the project materials, so I have not guessed them. The repository also contains Figma SVG avatar components, but their creation method is not documented.
+## AI-generated logo
+
+I used an AI tool to generate the initial logo concept for PocketPal. I then brought the generated design into Figma, where I recreated and refined it to fit the project's visual identity. The final logo was used throughout the PocketPal website to keep the branding consistent.
 
 ## How I worked with Codex
 
